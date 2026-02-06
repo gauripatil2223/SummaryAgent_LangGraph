@@ -20,20 +20,27 @@ def main():
 
     graph = build_graph()
 
-    initial_state: SummaryState = {
+    initial_state = {
         "raw_notes": raw_notes,
-        "summary": None,
-        "attempt": 0,
+        "needs_retrieval": False,
+        "planner_reason": "",
+        "retrieved_context": None,
+        "summary": None
     }
+
+    graph = build_graph()
 
     result = graph.invoke(
         initial_state,
         config={
             "configurable": {
-                "thread_id": "summary-session-1"
+                "thread_id": "meeting-summary-1"
             }
         }
     )
+
+    print("\n--- Planner Decision ---")
+    print(result["planner_reason"])
 
     print("\n===== FINAL SUMMARY =====\n")
     print(result["summary"])
